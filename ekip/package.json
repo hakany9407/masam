@@ -1,0 +1,9 @@
+{
+  "name": "masam-ekip",
+  "version": "1.0.0",
+  "description": "Ekip için kendi sunucunuzda çalışan kanban panosu",
+  "private": true,
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node server.js" }
+}
