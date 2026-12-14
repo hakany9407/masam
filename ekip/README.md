@@ -24,6 +24,47 @@ Hiçbir dış servise bağlanmaz, ek paket indirmez. Tüm veri sunucudaki tek bi
 
 Sunucuda iki yoldan biri yeterli. Docker kuruluysa ya da kurulabiliyorsa **A** yolu en kolayı.
 
+### Ubuntu sunucuda adım adım (önerilen)
+
+Sunucuya SSH ile bağlanıp sırayla çalıştırın.
+
+1. **Docker kurulu mu?**
+   ```bash
+   docker --version
+   docker compose version
+   ```
+   İkisi de bir sürüm numarası yazıyorsa 3. adıma geçin. "command not found" ya da "docker: 'compose' is not a docker command" derse 2. adımı yapın.
+
+2. **Docker'ı kurun** (Docker'ın resmi kurulum betiği; Docker Engine ve Compose eklentisini birlikte kurar):
+   ```bash
+   sudo apt-get update && sudo apt-get install -y curl git
+   curl -fsSL https://get.docker.com -o get-docker.sh
+   sudo sh get-docker.sh
+   sudo usermod -aG docker $USER
+   ```
+   Son komuttan sonra SSH oturumundan çıkıp yeniden girin (böylece `sudo` yazmadan `docker` kullanabilirsiniz). Sonra 1. adımdaki iki komutla kontrol edin.
+
+3. **Uygulamayı indirip başlatın:**
+   ```bash
+   cd /opt
+   sudo git clone https://github.com/hakany9407/masam.git
+   sudo chown -R $USER: masam
+   cd masam/ekip
+   docker compose up -d --build
+   docker compose ps
+   ```
+   `docker compose ps` çıktısında `masam-ekip` satırında "Up" yazmalı.
+
+4. **Güvenlik duvarı açıksa 8080'e izin verin:**
+   ```bash
+   sudo ufw status
+   sudo ufw allow 8080/tcp     # yalnızca durum "active" ise gerekir
+   ```
+
+5. **Tarayıcıdan açın:** `http://SUNUCU-IP:8080` (sunucunun IP'sini `hostname -I` gösterir). Kurulum ekranında yönetici hesabınızı hemen oluşturun.
+
+Sorun olursa günlükleri görmek için: `docker compose logs --tail 50` (`masam/ekip` klasöründeyken).
+
 ### A) Docker ile (Linux veya Windows sunucu)
 
 1. Sunucuda Docker kurulu olsun (Linux'ta `docker --version` ile bakın; yoksa https://docs.docker.com/engine/install/ adresindeki adımları izleyin).
