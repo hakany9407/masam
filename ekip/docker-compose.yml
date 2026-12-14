@@ -1,0 +1,16 @@
+services:
+  masam-ekip:
+    build: .
+    container_name: masam-ekip
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - TZ=Europe/Istanbul
+      # HTTPS arkasında çalıştırıyorsanız 1 yapın:
+      - COOKIE_SECURE=0
+    volumes:
+      - masam-data:/data
+
+volumes:
+  masam-data:
